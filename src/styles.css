@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+  font-family: 'Comfortaa', sans-serif;
+  color: #171717;
+  background: #e0f8ff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-weight: 400;
+  --blue: #246bff;
+  --pink: #ff1684;
+  --outline: #009dff;
+  --panel: #e0f8ff;
+  --card: #fffefe;
+  --border: #a3a3a3;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #ffc928; outline-offset: 2px; }
+
+.page-shell { min-height: 100vh; }
+.main-panel { min-height: 100vh; padding: 20px 16px 60px; background: var(--panel); }
+.feed-column { width: min(100%, 548px); margin: 0 auto; }
+
+.post-composer { display: flex; align-items: center; gap: 16px; height: 61px; padding: 10px 10px 10px 13px; border: 1.5px solid var(--outline); border-radius: 12px; background: var(--card); box-shadow: 0 2px 3px #0003; }
+.post-composer input, .comment-composer input { flex: 1; min-width: 0; height: 35px; padding: 0 9px; border: 1px solid var(--border); border-radius: 11px; background: #fff; color: #111; font-size: 15px; }
+.post-composer input::placeholder, .comment-composer input::placeholder { color: #111; opacity: 1; }
+.button { min-height: 30px; padding: 0 13px; border: 0; border-radius: 12px; color: #fff; font-size: 11px; font-weight: 400; white-space: nowrap; }
+.button:disabled { cursor: not-allowed; opacity: .55; }
+.button--blue { background: var(--blue); }
+.button--blue:hover:not(:disabled) { background: #1459e8; }
+.button--pink { background: var(--pink); }
+.button--pink:hover { background: #e5006e; }
+.post-composer > .button { height: 35px; padding: 0 22px; font-size: 15px; }
+
+.post-list { display: grid; gap: 24px; margin-top: 40px; }
+.post-card { padding: 10px 13px 11px; border: 1.5px solid var(--outline); border-radius: 12px; background: var(--card); box-shadow: 0 2px 3px #0003; }
+.post-text { margin: 0 0 14px; font-size: 16px; line-height: 1.27; letter-spacing: -.2px; }
+.post-actions { display: flex; align-items: center; gap: 14px; min-height: 41px; padding-top: 9px; border-top: 1px solid #c8c8c8; }
+.post-actions__manage { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.comment-count { font-size: 11px; white-space: nowrap; }
+.comments-toggle { min-width: 107px; }
+.comments-panel { margin-top: 9px; padding-top: 13px; border-top: 1px solid #c8c8c8; }
+.comment-composer { display: flex; align-items: center; gap: 14px; }
+.comment-composer input { height: 30px; padding: 0 12px; font-size: 11px; }
+.comment-composer .button { height: 30px; }
+.comment-list { display: grid; gap: 20px; margin: 20px 0 0; padding: 0; list-style: none; }
+.comment-row { display: flex; align-items: center; gap: 14px; }
+.comment-row p { display: flex; flex: 1; align-items: center; min-width: 0; min-height: 30px; margin: 0; padding: 5px 10px; border: 1.5px solid var(--outline); border-radius: 11px; box-shadow: 0 2px 3px #0003; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+.comment-row .button { min-width: 73px; }
+.collapse-button { margin-top: 21px; }
+
+.dialog-backdrop { position: fixed; z-index: 5; inset: 0; display: grid; place-items: center; padding: 18px; background: rgb(39 119 255 / 38%); }
+.edit-dialog { width: min(100%, 548px); padding: 10px 13px; border: 1.5px solid var(--outline); border-radius: 12px; background: var(--card); box-shadow: 0 2px 4px #0003; }
+.edit-dialog textarea { display: block; width: 100%; min-height: 78px; padding: 8px 11px; border: 1px solid var(--border); border-radius: 11px; background: #fff; font-size: 15px; line-height: 1.3; resize: vertical; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 22px; margin: 10px 0 0; }
+.dialog-actions .button { min-width: 102px; height: 30px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 600px) {
+  .main-panel { min-height: 100vh; padding: 14px 10px 32px; }
+  .post-composer { height: auto; gap: 8px; padding: 9px; }
+  .post-composer input { font-size: 13px; }
+  .post-composer > .button { height: 35px; padding: 0 14px; font-size: 13px; }
+  .post-list { gap: 16px; margin-top: 24px; }
+  .post-card { padding: 10px; }
+  .post-text { margin-bottom: 12px; font-size: 15px; line-height: 1.35; }
+  .post-actions { flex-wrap: wrap; gap: 8px 10px; }
+  .comments-toggle { min-width: 0; }
+  .comment-count { font-size: 10px; }
+  .post-actions__manage { gap: 8px; }
+  .post-actions__manage .button { padding: 0 10px; }
+  .comment-composer { gap: 8px; }
+  .comment-composer input { font-size: 10px; }
+  .comment-list { gap: 12px; margin-top: 14px; }
+  .comment-row { gap: 8px; }
+  .comment-row p { padding: 6px 8px; font-size: 10px; }
+  .comment-row .button { min-width: 66px; padding: 0 8px; }
+  .dialog-backdrop { padding: 12px; }
+  .edit-dialog { padding: 10px; }
+  .edit-dialog textarea { font-size: 14px; }
+  .dialog-actions { gap: 10px; }
+  .dialog-actions .button { flex: 1; min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
